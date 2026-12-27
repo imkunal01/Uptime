@@ -1,0 +1,11 @@
+// Prisma 6 schema — no feature tables in Phase 0.
+// Models are added only in the phase that needs them (see docs/DATABASE.md).
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}

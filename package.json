@@ -1,0 +1,35 @@
+{
+  "name": "uptime-saas",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "dev:shared": "npm run dev --workspace=@uptime/shared",
+    "dev:api": "npm run dev --workspace=@uptime/api",
+    "dev:web": "npm run dev --workspace=@uptime/web",
+    "build": "npm run build --workspace=@uptime/shared && npm run build --workspace=@uptime/api && npm run build --workspace=@uptime/web",
+    "build:shared": "npm run build --workspace=@uptime/shared",
+    "build:api": "npm run build --workspace=@uptime/api",
+    "build:web": "npm run build --workspace=@uptime/web",
+    "lint": "eslint .",
+    "typecheck": "npm run typecheck --workspace=@uptime/shared && npm run typecheck --workspace=@uptime/api && npm run typecheck --workspace=@uptime/web",
+    "test": "npm run test --workspace=@uptime/api",
+    "prisma:validate": "npm run prisma:validate --workspace=@uptime/api",
+    "prisma:generate": "npm run prisma:generate --workspace=@uptime/api"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.27.0",
+    "eslint": "^9.27.0",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "eslint-plugin-react-refresh": "^0.4.20",
+    "globals": "^16.1.0",
+    "typescript": "^5.8.3",
+    "typescript-eslint": "^8.32.1"
+  }
+}
