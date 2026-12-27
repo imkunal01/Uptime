@@ -7,10 +7,22 @@ const env = loadEnv();
 const prisma = createPrismaClient(env.DATABASE_URL);
 const redis = createRedisClient(env.REDIS_URL);
 
-const app = createApp({
-  checkDatabase: () => checkDatabaseHealth(prisma),
-  checkRedis: () => checkRedisHealth(redis),
-});
+const app = createApp(
+  {
+    checkDatabase: () => checkDatabaseHealth(prisma),
+    checkRedis: () => checkRedisHealth(redis),
+  },
+  {
+    prisma,
+    config: {
+      jwtAccessSecret: env.JWT_ACCESS_SECRET,
+      accessTokenTtlMin: env.ACCESS_TOKEN_TTL_MIN,
+      refreshTokenTtlDays: env.REFRESH_TOKEN_TTL_DAYS,
+    },
+    nodeEnv: env.NODE_ENV,
+    appOrigin: env.APP_ORIGIN,
+  },
+);
 
 const server = app.listen(env.PORT, () => {
   console.log(`API listening on http://localhost:${env.PORT} (${env.NODE_ENV})`);

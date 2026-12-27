@@ -4,8 +4,8 @@ Add each table only in the phase that needs it.
 
 | Table | Key fields | Phase |
 |---|---|---|
-| User | id, email (unique), passwordHash | 1 |
-| RefreshToken | userId, tokenHash, expiresAt, revokedAt | 1 |
+| User | id (uuid PK), email (unique, normalized lowercase), passwordHash, createdAt, updatedAt | 1 (migrated: `20261227144616_init_auth`) |
+| RefreshToken | id (uuid PK), userId (FK -> User.id, cascade, indexed), tokenHash (unique SHA-256), expiresAt, revokedAt (nullable), createdAt | 1 (migrated: `20261227144616_init_auth`) |
 | Organization | id, name, slug (unique) | 2 |
 | Membership | userId, organizationId, role; unique(userId, organizationId) | 2 |
 | Invitation | organizationId, email, role, tokenHash, expiresAt, acceptedAt | 3 |

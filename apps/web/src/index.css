@@ -15,10 +15,11 @@ body {
   place-items: center;
   background: #0f172a;
   color: #e2e8f0;
+  padding: 1rem;
 }
 
 .card {
-  width: min(440px, 92vw);
+  width: min(460px, 92vw);
   padding: 2rem;
   border-radius: 12px;
   border: 1px solid #334155;
@@ -36,16 +37,71 @@ body {
 }
 
 h1 {
-  margin: 0 0 1rem;
+  margin: 0 0 1.25rem;
   font-size: 1.5rem;
 }
 
-.status-banner {
-  padding: 0.875rem 1rem;
+.tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.tab {
+  border: 1px solid #334155;
+  background: #0f172a;
+  color: #94a3b8;
+  padding: 0.5rem;
   border-radius: 8px;
-  font-weight: 700;
-  font-size: 1.125rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tab-active {
+  background: #334155;
+  border-color: #64748b;
+  color: #f8fafc;
+}
+
+form {
+  display: grid;
+  gap: 1rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.375rem;
+  font-size: 0.875rem;
+  color: #cbd5e1;
+}
+
+input {
+  width: 100%;
+  padding: 0.625rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid #475569;
+  background: #0f172a;
+  color: #f8fafc;
+  font-size: 0.9375rem;
+}
+
+input:focus {
+  outline: 2px solid #38bdf8;
+  outline-offset: 1px;
+  border-color: transparent;
+}
+
+.status-banner {
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.9375rem;
   margin-bottom: 1rem;
+}
+
+form .status-banner {
+  margin-bottom: 0;
 }
 
 .status-loading {
@@ -63,6 +119,39 @@ h1 {
   background: #7f1d1d;
   color: #fca5a5;
   border: 1px solid #dc2626;
+}
+
+.profile {
+  margin: 0 0 1rem;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.profile div {
+  padding: 0.625rem 0.875rem;
+}
+
+.profile div + div {
+  border-top: 1px solid #334155;
+}
+
+.profile dt {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #94a3b8;
+}
+
+.profile dd {
+  margin: 0.125rem 0 0;
+  font-size: 0.9375rem;
+  word-break: break-all;
+}
+
+.mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.8125rem;
 }
 
 .services {
@@ -101,19 +190,34 @@ h1 {
   color: #cbd5e1;
 }
 
-button {
+.primary-btn,
+.secondary-btn {
   appearance: none;
-  border: 1px solid #475569;
+  width: 100%;
   border-radius: 8px;
-  background: #334155;
-  color: #f8fafc;
-  padding: 0.5rem 1rem;
-  font-size: 0.875rem;
+  padding: 0.625rem 1rem;
+  font-size: 0.9375rem;
   font-weight: 600;
   cursor: pointer;
 }
 
-button:hover:not(:disabled) {
+.primary-btn {
+  border: 1px solid #0284c7;
+  background: #0369a1;
+  color: #f8fafc;
+}
+
+.primary-btn:hover:not(:disabled) {
+  background: #0284c7;
+}
+
+.secondary-btn {
+  border: 1px solid #475569;
+  background: #334155;
+  color: #f8fafc;
+}
+
+.secondary-btn:hover:not(:disabled) {
   background: #475569;
 }
 

@@ -21,7 +21,9 @@
     "typecheck": "npm run typecheck --workspace=@uptime/shared && npm run typecheck --workspace=@uptime/api && npm run typecheck --workspace=@uptime/web",
     "test": "npm run test --workspace=@uptime/api",
     "prisma:validate": "npm run prisma:validate --workspace=@uptime/api",
-    "prisma:generate": "npm run prisma:generate --workspace=@uptime/api"
+    "prisma:generate": "npm run prisma:generate --workspace=@uptime/api",
+    "prisma:migrate:dev": "npm run prisma:migrate:dev --workspace=@uptime/api",
+    "prisma:migrate:deploy": "npm run prisma:migrate:deploy --workspace=@uptime/api"
   },
   "devDependencies": {
     "@eslint/js": "^9.27.0",
